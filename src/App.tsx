@@ -14,9 +14,21 @@ import {
   Activity,
   FileUp,
   UploadCloud,
-  Layers
+  Layers,
+  ChevronRight,
+  Cloud,
+  Save,
+  Download,
+  Share2,
+  Image as ImageIcon,
+  Globe,
+  Clock,
+  TrendingUp,
+  Cpu
 } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
+import { initAuth, googleSignIn, logout } from './lib/auth';
+import * as driveService from './lib/drive';
 
 // Types
 interface IntelligenceSignal {
