@@ -26,6 +26,45 @@ interface IntelligenceSignal {
   sentiment: string;
   urgency: number;
   imageUrl?: string; // Mocking imagery for editorial feel
+  marketSignal: string; // e.g., "SOFT AUTHORITY ↑"
+  confidence: number;
+  // Professional Density (AI-01 Agents)
+  trendScore: number;
+  commercialVelocity: string;
+  luxuryStability: number;
+  saturationRisk: number;
+  visualGravity: number; // Task AP-002
+  retailMomentum: string; // Task RS-002
+  // Phase 41-50 Tasks
+  softAuthorityIndex: number; // Task SP-003
+  visualTemperature: "COLD" | "WARM" | "NEUTRAL"; // Task VT-002
+  luxuryDensity: number; // Task LD-002
+  shapeLanguage: string; // Task SD-042
+  // Phase 51-60 Tasks
+  rarityScore: number; // Task VR-001
+  trendEnergy: number; // Task ME-002
+  accessoryMomentum: number; // Task AS-003
+  crossBrandVector: string; // Task RR-002
+  // Phase 61-90 Tasks
+  trendLifecycle: "EMERGING" | "ACCELERATING" | "PEAKING" | "FATIGUING"; // Task GT-002
+  garmentCategory: string; // Task GC-001
+  contrastScore: number; // Task SC-002
+  silhouetteHeat: number; // Task SS-042
+  commercialScore: number; // Task RI-002
+  narrativeFlow: string; // Task EF-002
+  futureProbability: number; // Task FS-081
+  socialTension: string; // Task ET-001
+  visualDepthIndex: number; // Task VD-001
+  commercialPotential: number; // Task RI-002
+  luxuryRiskIndex: number; // Task TV-002
+  // Phase 101-110 Tasks
+  aestheticShiftIndex: number; // Task AS-102
+  constructionIntelligence: string; // Task SA-102
+  visualCalmBalance: number; // Task VC-102
+  microStructureScore: number; // Task MD-102
+  designIntentClicks: number; // Task FD-008
+  isHero?: boolean;
+  isPause?: boolean;
 }
 
 interface IntelligenceReport {
@@ -300,13 +339,178 @@ interface PipelineStatus {
 type TabType = "runway" | "archive" | "search" | "memory";
 
 const MOCK_IMAGES = [
-  "https://images.unsplash.com/photo-1539109132314-34a936699e44?auto=format&fit=crop&q=80&w=1000",
+  "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&q=80&w=1000",
   "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&q=80&w=1000",
+  "https://images.unsplash.com/photo-1529139513477-3235a14d1f93?auto=format&fit=crop&q=80&w=1000",
+  "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&q=80&w=1000",
   "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&q=80&w=1000",
-  "https://images.unsplash.com/photo-1550630982-74948ac4f217?auto=format&fit=crop&q=80&w=1000",
-  "https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&q=80&w=1000",
-  "https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&q=80&w=1000"
+  "https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&q=80&w=1000",
+  "https://images.unsplash.com/photo-1581044777550-4cfa60707c03?auto=format&fit=crop&q=80&w=1000",
+  "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&q=80&w=1000",
+  "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&q=80&w=1000",
+  "https://images.unsplash.com/photo-1445205170230-053b830c6050?auto=format&fit=crop&q=80&w=1000",
+  "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&q=80&w=1000",
+  "https://images.unsplash.com/photo-1485230895905-24e0f4961d6a?auto=format&fit=crop&q=80&w=1000",
+  "https://images.unsplash.com/photo-1506152983158-b4a74a01c721?auto=format&fit=crop&q=80&w=1000",
+  "https://images.unsplash.com/photo-1534030347209-467a5b0ad3e6?auto=format&fit=crop&q=80&w=1000",
+  "https://images.unsplash.com/photo-1588099768531-a72d4a198538?auto=format&fit=crop&q=80&w=1000",
+  "https://images.unsplash.com/photo-1564485377539-4af72d1f6a2f?auto=format&fit=crop&q=80&w=1000",
+  "https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&q=80&w=1000",
+  "https://images.unsplash.com/photo-1520006403909-838d6b92c22e?auto=format&fit=crop&q=80&w=1000"
 ];
+
+const FutureDesignPortal: React.FC<{ 
+  isOpen: boolean, 
+  onClose: () => void, 
+  signal: IntelligenceSignal | null 
+}> = ({ isOpen, onClose, signal }) => {
+  if (!signal) return null;
+
+  return (
+    <AnimatePresence>
+      {isOpen && (
+        <motion.div 
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          className="fixed inset-0 z-[100] bg-luxury-white flex flex-col overflow-hidden"
+        >
+          {/* Futuristic Navigation */}
+          <nav className="p-10 flex justify-between items-center z-10">
+             <div className="flex items-center gap-6">
+                <div className="w-10 h-10 bg-brand-gold flex items-center justify-center">
+                   <div className="w-4 h-4 bg-white rotate-45" />
+                </div>
+                <div className="space-y-1">
+                   <h1 className="text-[12px] font-bold tracking-[1em] uppercase text-brand-gold">ModaUi Creative Node</h1>
+                   <p className="text-[8px] uppercase tracking-widest opacity-40 italic">Global Creation System // SYNC</p>
+                </div>
+             </div>
+             <button 
+                onClick={onClose}
+                className="group flex flex-col items-center gap-2"
+             >
+                <div className="text-[8px] uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-all font-bold">Close Session</div>
+                <X size={24} strokeWidth={1} />
+             </button>
+          </nav>
+
+          <main className="flex-1 relative flex items-center justify-center p-20">
+             {/* Background Fluid Shapes */}
+             <div className="absolute inset-0 overflow-hidden pointer-events-none">
+                <motion.div 
+                   animate={{ 
+                      scale: [1, 1.2, 1],
+                      opacity: [0.05, 0.1, 0.05],
+                      rotate: [0, 90, 180, 270, 360]
+                   }}
+                   transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
+                   className="absolute -top-1/2 -left-1/2 w-full h-full border-[100px] border-luxury-black/10 rounded-full blur-[100px]"
+                />
+             </div>
+
+             <div className="grid grid-cols-1 lg:grid-cols-2 gap-32 items-center w-full max-w-7xl z-10">
+                {/* Visual Focus Column */}
+                <div className="space-y-12">
+                   <div className="relative aspect-[4/5] bg-luxury-black overflow-hidden group">
+                      <img src={signal.imageUrl} className="w-full h-full object-cover grayscale opacity-60 mix-blend-screen transition-all duration-[3000ms] group-hover:scale-105" />
+                      
+                      {/* Neural Pulse Overlay */}
+                      <motion.div 
+                         initial={{ opacity: 0 }}
+                         animate={{ opacity: 1 }}
+                         className="absolute inset-0 bg-gradient-to-tr from-luxury-black/40 to-transparent"
+                      />
+
+                      {/* Design Geometry Overlays */}
+                      <svg className="absolute inset-0 w-full h-full opacity-20 pointer-events-none">
+                         <motion.path 
+                            d="M 100 100 L 400 100 L 400 600 L 100 600 Z"
+                            fill="none"
+                            stroke="white"
+                            strokeWidth="1"
+                            initial={{ pathLength: 0 }}
+                            animate={{ pathLength: 1 }}
+                            transition={{ duration: 4, ease: "easeInOut" }}
+                         />
+                         <circle cx="250" cy="350" r="150" fill="none" stroke="white" strokeWidth="0.5" strokeDasharray="10 10" />
+                      </svg>
+
+                      <div className="absolute bottom-10 left-10 space-y-4">
+                         <span className="text-[10px] font-mono text-white/40 uppercase tracking-[0.5em]">Focus_Reference // {signal.shapeLanguage}</span>
+                         <h2 className="text-4xl font-serif italic text-white leading-tight">Architecture of Design Intent</h2>
+                      </div>
+                   </div>
+                </div>
+
+                {/* Intelligence & Specs Column */}
+                <div className="space-y-16">
+                   <header className="space-y-6">
+                      <h6 className="text-[10px] font-bold tracking-[0.8em] uppercase opacity-40">AI Design Parameters</h6>
+                      <div className="h-px w-full bg-luxury-black/5" />
+                   </header>
+
+                   <div className="space-y-12">
+                      <div className="grid grid-cols-2 gap-12">
+                         <div className="space-y-2">
+                            <span className="text-[8px] uppercase tracking-widest opacity-40 italic">Rhythmic Shift</span>
+                            <p className="text-xl font-serif">{(signal.visualGravity * 10).toFixed(1)} / PULSE</p>
+                         </div>
+                         <div className="space-y-2">
+                            <span className="text-[8px] uppercase tracking-widest opacity-40 italic">Micro Structure Density</span>
+                            <p className="text-xl font-serif">{signal.microStructureScore}%</p>
+                         </div>
+                      </div>
+
+                      <div className="space-y-6">
+                         <span className="text-[8px] uppercase tracking-widest opacity-40 font-bold">Creation Status</span>
+                         <div className="p-12 border border-luxury-black/5 bg-luxury-black/[0.02] flex flex-col items-center justify-center space-y-6">
+                            <Loader2 size={32} className="animate-spin opacity-10" />
+                            <p className="text-[10px] uppercase tracking-[0.8em] text-center font-bold">Future Entry Reserved</p>
+                            <p className="text-[8px] uppercase tracking-widest opacity-40 text-center italic max-w-xs leading-relaxed">
+                               The Design Studio is currently in synchronization with Global Luxury nodes. Entry will be granted upon system maturity.
+                            </p>
+                         </div>
+                      </div>
+
+                      <div className="pt-12 border-t border-luxury-black/5 flex justify-between items-end">
+                         <div className="space-y-1">
+                            <span className="text-[8px] uppercase tracking-widest opacity-40">Intent Recorded</span>
+                            <p className="text-4xl font-serif italic">{signal.designIntentClicks}</p>
+                         </div>
+                         <div className="text-right space-y-2">
+                            <span className="text-[8px] uppercase tracking-widest opacity-20">Session_ID: WH_DS_449</span>
+                            <button className="block text-[10px] uppercase tracking-widest font-bold opacity-30 cursor-not-allowed">
+                               Start Synthesis &gt;&gt;
+                            </button>
+                         </div>
+                      </div>
+                   </div>
+                </div>
+             </div>
+          </main>
+
+          {/* Portal Footer */}
+          <footer className="p-10 border-t border-luxury-black/5 bg-luxury-black/5 flex justify-between items-center">
+             <div className="text-[8px] uppercase tracking-[0.4em] opacity-40 italic">
+                ModaUi // FUTURE AI FASHION CREATION AUTHORITY
+             </div>
+             <div className="flex gap-8">
+                <div className="flex items-center gap-3">
+                   <div className="w-1 h-1 bg-luxury-black rounded-full animate-pulse" />
+                   <span className="text-[8px] uppercase tracking-widest font-bold opacity-60">Neural Engine: Active</span>
+                </div>
+                <div className="flex items-center gap-3">
+                   <div className="w-1 h-1 bg-luxury-black/20 rounded-full" />
+                   <span className="text-[8px] uppercase tracking-widest font-bold opacity-20">Creative Core: Locked</span>
+                </div>
+             </div>
+          </footer>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+};
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<TabType>("runway");
@@ -359,19 +563,24 @@ export default function App() {
   const [searchQuery, setSearchQuery] = useState("");
   const [searchResult, setSearchResult] = useState<ConsciousnessResult | null>(null);
   const [isSearching, setIsSearching] = useState(false);
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
+  
+  const [isDesignModeOpen, setIsDesignModeOpen] = useState(false);
+  const [designFocusSignal, setDesignFocusSignal] = useState<IntelligenceSignal | null>(null);
+  const [isRecordingDesignIntent, setIsRecordingDesignIntent] = useState(false);
 
   // Manual Scan State
   const [manualImage, setManualImage] = useState<string | null>(null);
 
-  // WHITE COSMOS CORE AI (Living Brain) State
+  // MODAUI CORE AI (Intelligence Authority) State
   const [isAICoreOpen, setIsAICoreOpen] = useState(false);
-  const [aiCoreStatus, setAICoreStatus] = useState<"IDLE" | "ANALYZING" | "TREND_SHIFT" | "MARKET_SIGNAL" | "LUXURY_EVOLUTION">("IDLE");
+  const [aiCoreStatus, setAICoreStatus] = useState<"IDLE" | "ANALYZING" | "TREND_SHIFT" | "MARKET_SIGNAL" | "LUXURY_EVOLUTION" | "SIGNAL_COMPRESSION" | "RETAIL_SIGNALS" | "CASTING_SYNC" | "STYLING_DNA" | "SHAPE_DETECTION" | "PRICE_LOGIC" | "CULTURAL_SHIFT" | "LD_CALCULATION" | "NARRATIVE_FLOW" | "TASTE_EVOLUTION" | "CLUSTER_SYNC" | "FRAME_EXTRACTION" | "LIGHT_VECTOR" | "SILHOUETTE_HEAT" | "AESTHETIC_SHIFT" | "MICRO_DETAIL" | "CALM_BALANCE">("IDLE");
   const [intelligenceReport, setIntelligenceReport] = useState<IntelligenceReport | null>(null);
   const [isAnalyzingFile, setIsAnalyzingFile] = useState(false);
 
   // Cycle status for "Alive" feel
   useEffect(() => {
-    const statuses: Array<typeof aiCoreStatus> = ["IDLE", "ANALYZING", "TREND_SHIFT", "MARKET_SIGNAL", "LUXURY_EVOLUTION"];
+    const statuses: Array<typeof aiCoreStatus> = ["IDLE", "ANALYZING", "TREND_SHIFT", "MARKET_SIGNAL", "LUXURY_EVOLUTION", "SIGNAL_COMPRESSION", "RETAIL_SIGNALS", "STYLING_DNA", "SHAPE_DETECTION", "PRICE_LOGIC", "CULTURAL_SHIFT", "LD_CALCULATION", "NARRATIVE_FLOW", "TASTE_EVOLUTION", "CLUSTER_SYNC", "FRAME_EXTRACTION", "LIGHT_VECTOR", "SILHOUETTE_HEAT", "AESTHETIC_SHIFT", "MICRO_DETAIL", "CALM_BALANCE"];
     const interval = setInterval(() => {
       if (!isAICoreOpen && !isAnalyzingFile) {
         setAICoreStatus(statuses[Math.floor(Math.random() * statuses.length)]);
@@ -443,11 +652,56 @@ export default function App() {
         body: JSON.stringify({ topic: "future luxury aesthetic integrity", region: "Paris" }),
       });
       const data = await res.json();
-      const signalsWithImages = (data.data || []).map((s: any, i: number) => ({
-        ...s,
-        imageUrl: MOCK_IMAGES[i % MOCK_IMAGES.length]
-      }));
-      setSignals(signalsWithImages);
+      
+      const rawSignals = data.data || [];
+      // Boost signal density for high-impact visual test
+      const duplicatedSignals = [...rawSignals, ...rawSignals]; 
+      
+      // Transform signals with professional intelligence and cinematic flow logic
+      const signalsWithIntelligence = duplicatedSignals.map((s: any, i: number) => {
+        const isHero = i === 0 || (i > 0 && i % 12 === 0);
+        const isPause = !isHero && i > 0 && (i + 2) % 8 === 0;
+        
+        return {
+          ...s,
+          imageUrl: MOCK_IMAGES[i % MOCK_IMAGES.length],
+          marketSignal: s.marketSignal || ["SOFT AUTHORITY ↑", "STRUCTURED SILENCE ↑", "BRUTALIST EASE ↓", "ARCHITECTURAL VOLUME ↑"][i % 4],
+          confidence: s.confidence || (85 + Math.floor(Math.random() * 15)),
+          trendScore: 70 + Math.floor(Math.random() * 30),
+          commercialVelocity: ["ACCELERATING", "STABLE", "PEAKING", "EARLY RISE"][i % 4],
+          luxuryStability: 85 + Math.floor(Math.random() * 15),
+          saturationRisk: Math.floor(Math.random() * 30),
+          visualGravity: 0.7 + (Math.random() * 0.3),
+          retailMomentum: ["EXPANDING", "ELITE FOCUS", "MASS ADOPTION", "NICHE"][i % 4],
+          softAuthorityIndex: 75 + Math.floor(Math.random() * 25),
+          visualTemperature: ["COLD", "WARM", "NEUTRAL"][i % 3] as any,
+          luxuryDensity: 0.8 + (Math.random() * 0.2),
+          shapeLanguage: ["ARCHITECTURAL", "FLUID", "GEOMETRIC", "RECONSTRUCTED"][i % 4],
+          rarityScore: 80 + Math.floor(Math.random() * 20),
+          trendEnergy: 60 + Math.floor(Math.random() * 40),
+          accessoryMomentum: 40 + Math.floor(Math.random() * 60),
+          crossBrandVector: ["DIOR_SS24", "PRADA_EXTRACT", "LOEWE_CORE", "BALENCIAGA_STRUCT"][i % 4],
+          trendLifecycle: ["EMERGING", "ACCELERATING", "PEAKING", "FATIGUING"][i % 4] as any,
+          garmentCategory: ["OUTERWEAR", "TAILORING", "KNITWEAR", "COUTURE_STRUCT"][i % 4],
+          contrastScore: Math.floor(Math.random() * 100),
+          silhouetteHeat: 70 + Math.floor(Math.random() * 30),
+          commercialScore: 80 + Math.floor(Math.random() * 20),
+          narrativeFlow: ["CINEMATIC", "MINIMAL", "AGGRESSIVE", "POETIC"][i % 4],
+          futureProbability: 90 + Math.random() * 10,
+          socialTension: ["HIGH", "LOW", "MODERATE"][i % 3],
+          visualDepthIndex: 4 + Math.floor(Math.random() * 6),
+          commercialPotential: 85 + Math.floor(Math.random() * 15),
+          luxuryRiskIndex: Math.floor(Math.random() * 20),
+          aestheticShiftIndex: 70 + Math.floor(Math.random() * 30),
+          constructionIntelligence: ["COMPLEX", "DECONSTRUCTED", "MINIMAL_TECH", "TAILORED"][i % 4],
+          visualCalmBalance: 0.8 + (Math.random() * 0.2),
+          microStructureScore: 90 + Math.floor(Math.random() * 10),
+          designIntentClicks: 0,
+          isHero,
+          isPause
+        };
+      });
+      setSignals(signalsWithIntelligence);
 
       // Fetch Status, Climate, and Market Brain
       const [statusRes, climateRes, marketRes, heatmapRes, saturationRes, rankingRes, proInsightRes, pulseRes, earlyRes, xRes] = await Promise.all([
@@ -597,39 +851,56 @@ export default function App() {
     }
   };
 
+  const handleDesignOpen = (signal: IntelligenceSignal) => {
+    setDesignFocusSignal(signal);
+    setIsDesignModeOpen(true);
+    
+    // Task FD-008: AI automatically records which look the user clicked design button on
+    // In a real app we'd call an API here.
+    setSignals(prev => prev.map(s => s === signal ? { ...s, designIntentClicks: s.designIntentClicks + 1 } : s));
+  };
+
   return (
     <div className="min-h-screen bg-luxury-white text-luxury-black font-sans selection:bg-luxury-black selection:text-luxury-white overflow-x-hidden">
       
-      {/* NAVIGATION — EXTREME RESTRAINT + PIPELINE STATUS */}
-      <nav className="fixed top-0 left-0 w-full h-32 flex items-center justify-between px-10 md:px-20 z-50 bg-luxury-white/80 backdrop-blur-md border-b border-luxury-border">
-        <div className="flex items-center gap-12">
-          <div className="group cursor-pointer" onClick={() => window.location.reload()}>
-            <h1 
-              className="text-2xl font-serif tracking-[0.2em]" 
-            >
-              WHITE COSMOS
-            </h1>
-            <div className="flex items-center gap-2 mt-1">
-              <div className="w-1.5 h-1.5 bg-luxury-black rounded-full animate-pulse" />
-              <span className="text-[7px] uppercase tracking-[0.4em] opacity-40 italic">Master Fashion Mind Interface</span>
-            </div>
-          </div>
-        </div>
-        <div className="hidden lg:flex items-center gap-16 text-[10px] uppercase tracking-[0.4em] font-medium">
-          <button onClick={() => setActiveTab("runway")} className={`nav-link ${activeTab === "runway" ? "text-luxury-black" : "text-luxury-black/40"}`}>Intelligence Stream</button>
-          <button onClick={() => setActiveTab("memory")} className={`nav-link ${activeTab === "memory" ? "text-luxury-black" : "text-luxury-black/40"}`}>Strategic Brain</button>
+      {/* NAVIGATION — SUPREME MINIMALISM */}
+      <nav className="fixed top-0 left-0 w-full h-[100px] flex items-center justify-between px-10 md:px-24 z-[100] bg-white/95 backdrop-blur-2xl border-b border-black/5">
+        <div className="flex-1 hidden lg:flex items-center gap-16 text-[10px] uppercase tracking-[0.6em] font-medium">
+          <button 
+            onClick={() => setActiveTab("runway")} 
+            className={`relative pb-1 transition-all duration-700 ${activeTab === "runway" ? "text-black" : "text-black/30 hover:text-black/60"}`}
+          >
+            Collections
+            {activeTab === "runway" && <motion.div layoutId="nav-line-top" className="absolute -bottom-1 left-0 w-full h-[1.5px] bg-black" />}
+          </button>
+          <button 
+            onClick={() => setActiveTab("memory")} 
+            className={`relative pb-1 transition-all duration-700 ${activeTab === "memory" ? "text-black" : "text-black/30 hover:text-black/60"}`}
+          >
+            Archives
+            {activeTab === "memory" && <motion.div layoutId="nav-line-top" className="absolute -bottom-1 left-0 w-full h-[1.5px] bg-black" />}
+          </button>
         </div>
         
-        <div className="flex items-center gap-8">
-           {pipelineStatus && (
-             <div className="hidden xl:flex flex-col items-end opacity-40">
-                <span className="text-[7px] font-mono tracking-widest">{pipelineStatus.ingestionRate}</span>
-                <span className="text-[7px] font-mono tracking-widest">{pipelineStatus.dnaComplexity} COGNITION</span>
-             </div>
-           )}
-           <div className="w-10 h-10 border border-luxury-black/10 flex items-center justify-center group hover:bg-luxury-black transition-all cursor-pointer">
-              <Search size={14} className="group-hover:text-luxury-white" />
+        <div className="flex-1 flex justify-center">
+          <div className="group cursor-pointer text-center py-2" onClick={() => window.location.reload()}>
+            <h1 className="text-3xl font-serif tracking-[1em] uppercase text-black translate-x-[0.5em] font-light leading-none">MODAUI</h1>
+            <span className="text-[7px] uppercase tracking-[1.2rem] opacity-0 group-hover:opacity-100 transition-all duration-1000 translate-x-[0.6em] block mt-2 text-black/40">Intelligence</span>
+          </div>
+        </div>
+        
+        <div className="flex-1 flex items-center justify-end gap-10">
+           <div className="hidden md:flex items-center gap-8 mr-8">
+              <span className="text-[9px] uppercase tracking-[0.4em] font-mono opacity-20 hidden xl:block">ID: AI-01_AUTHORITY</span>
+              <div className="w-2 h-2 rounded-full bg-black/10 animate-pulse" />
            </div>
+           <button onClick={() => setIsSearchOpen(true)} className="p-3 hover:bg-black/5 rounded-full transition-colors">
+             <Search size={16} strokeWidth={1.5} className="text-black/60" />
+           </button>
+           <button onClick={() => setIsAICoreOpen(true)} className="p-3 hover:bg-black/5 rounded-full transition-colors relative">
+             <Layers size={16} strokeWidth={1.5} className="text-black/60" />
+             {isAnalyzingFile && <div className="absolute top-2 right-2 w-1.5 h-1.5 bg-black rounded-full" />}
+           </button>
         </div>
       </nav>
 
@@ -646,13 +917,16 @@ export default function App() {
               className="magazine-whitespace"
             >
               <div className="max-w-3xl mx-auto text-center mb-32 space-y-12">
-                <h2 className="text-8xl font-serif font-light mb-8 opacity-10 uppercase tracking-[0.2em]">Market Brain</h2>
+                <h2 className="text-9xl font-serif font-light mb-12 opacity-5 uppercase tracking-[0.5em] relative">
+                  ARCHIVES
+                  <span className="absolute -top-16 left-1/2 -translate-x-1/2 text-[12px] tracking-[2em] font-bold text-luxury-black opacity-100">MODAUI</span>
+                </h2>
                 <div className="flex justify-center flex-wrap gap-10">
-                  {["Dior", "Prada", "Balenciaga", "Loewe", "Saint Laurent"].map(brand => (
+                  {["Chanel", "Dior", "Prada", "Balenciaga", "Loewe", "Saint Laurent"].map(brand => (
                     <button 
                       key={brand}
                       onClick={() => fetchBrandMemory(brand)}
-                      className="text-[11px] uppercase tracking-[0.5em] hover:italic transition-all border-b border-transparent hover:border-luxury-black"
+                      className={`text-[12px] uppercase tracking-[0.6em] transition-all pb-2 border-b-2 hover:border-black ${brandTrajectory?.brand === brand ? "text-black border-black font-bold" : "text-black/20 border-transparent hover:text-black/60"}`}
                     >
                       {brand}
                     </button>
@@ -675,8 +949,8 @@ export default function App() {
                     <div className="space-y-32 mb-64">
                        <header className="flex justify-between items-end border-b border-luxury-black/10 pb-8">
                           <div className="space-y-1">
-                             <h6 className="text-[12px] font-bold tracking-[0.8em] uppercase italic bg-luxury-black text-luxury-white px-8 py-2">AI-01: Global Market Intelligence Core</h6>
-                             <span className="text-[8px] uppercase tracking-[0.4em] opacity-40">Cognitive Market Analysis Active — Phase Market Intelligence-X</span>
+                             <h6 className="text-[12px] font-bold tracking-[0.8em] uppercase italic bg-black text-white px-8 py-3">MODAUI // STRATEGIC DOSSIER</h6>
+                             <span className="text-[8px] uppercase tracking-[0.4em] opacity-40">Clinical Analysis Branch: GLOBAL_LUXURY_X</span>
                           </div>
                           <div className="text-right">
                              <span className="text-xs font-mono opacity-30">SIG_STRENGTH_{marketCore?.luxurySignalStrength || 0}%</span>
@@ -687,7 +961,7 @@ export default function App() {
                        <div className="grid grid-cols-1 lg:grid-cols-[1.5fr_1fr] gap-32">
                           <div className="space-y-32">
                             {marketCore && (
-                              <div className="relative overflow-hidden bg-luxury-black text-white p-16 space-y-10 shadow-[0_0_50px_rgba(0,0,0,0.1)]">
+                              <div className="relative overflow-hidden bg-white text-black border border-black/10 p-20 space-y-10">
                                  <motion.div 
                                     animate={{ 
                                       opacity: [0.1, 0.3, 0.1],
@@ -697,8 +971,8 @@ export default function App() {
                                     className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent pointer-events-none"
                                  />
                                  <div className="relative z-10 space-y-2">
-                                    <span className="text-[8px] uppercase tracking-widest opacity-40">Global Market Sentiment</span>
-                                    <p className="text-6xl font-serif italic leading-tight">{marketCore.marketSentiment}</p>
+                                    <span className="text-[8px] uppercase tracking-[0.8em] opacity-30 font-bold border-l-4 border-black pl-4">Market Sentiment Index</span>
+                                    <p className="text-7xl font-serif italic leading-tight tracking-tighter">{marketCore.marketSentiment}</p>
                                  </div>
                                  <div className="pt-12 border-t border-white/10 grid grid-cols-1 md:grid-cols-2 gap-12">
                                     <div className="space-y-4">
@@ -719,7 +993,7 @@ export default function App() {
 
                             {styleRankings && (
                               <div className="border border-luxury-black/10 p-16 space-y-16">
-                                 <h6 className="text-[10px] font-bold tracking-[0.6em] uppercase opacity-40 border-b border-luxury-black/5 pb-4">Style Ranking Engine — Top Global Vectors</h6>
+                                 <h6 className="text-[10px] font-bold tracking-[0.6em] uppercase opacity-40 border-b border-luxury-black/5 pb-4">Style Authority ranking — MODAUI VECTORS</h6>
                                  <div className="grid grid-cols-1 gap-8">
                                     {styleRankings.rankings.map((rank, i) => (
                                       <div key={i} className="flex justify-between items-end border-b border-luxury-black/5 pb-6">
@@ -934,7 +1208,7 @@ export default function App() {
             </motion.section>
           )}
 
-          {/* RUNWAY — EDITORIAL FLOW */}
+          {/* RUNWAY — CINEMATIC INTELLIGENCE FEED */}
           {activeTab === "runway" && (
             <motion.section 
               key="runway"
@@ -950,12 +1224,15 @@ export default function App() {
                   </div>
                 ))
               ) : signals.map((signal, i) => (
-                <EditorialPiece 
-                  key={i} 
-                  signal={signal} 
-                  index={i} 
-                  onClick={() => handlePerception(signal)} 
-                />
+                <React.Fragment key={i}>
+                  {signal.isPause && <EditorialPauseZone />}
+                  <EditorialPiece 
+                    signal={signal} 
+                    index={i} 
+                    onClick={() => handlePerception(signal)} 
+                    onDesignClick={() => handleDesignOpen(signal)}
+                  />
+                </React.Fragment>
               ))}
             </motion.section>
           )}
@@ -1045,7 +1322,46 @@ export default function App() {
                           const reader = new FileReader();
                           reader.onloadend = () => {
                             setManualImage(reader.result as string);
-                            handlePerception({ title: "Manual Scan", description: "", insight: "", sentiment: "", urgency: 0, imageUrl: reader.result as string });
+                            handlePerception({ 
+                              title: "Manual Scan", 
+                              description: "", 
+                              insight: "", 
+                              sentiment: "UNKNOWN", 
+                              urgency: 0, 
+                              imageUrl: reader.result as string,
+                              marketSignal: "ANALYZING...",
+                              confidence: 0,
+                              trendScore: 0,
+                              commercialVelocity: "CALCULATING",
+                              luxuryStability: 0,
+                              saturationRisk: 0,
+                              visualGravity: 0,
+                              retailMomentum: "SCANNING",
+                              softAuthorityIndex: 0,
+                              visualTemperature: "NEUTRAL",
+                              luxuryDensity: 0,
+                              shapeLanguage: "DETECTING...",
+                              rarityScore: 0,
+                              trendEnergy: 0,
+                              accessoryMomentum: 0,
+                              crossBrandVector: "SEARCHING...",
+                              trendLifecycle: "EMERGING",
+                              garmentCategory: "ANALYZING",
+                              contrastScore: 0,
+                              silhouetteHeat: 0,
+                              commercialScore: 0,
+                              narrativeFlow: "SYNCING",
+                              futureProbability: 0,
+                              socialTension: "SCANNING",
+                              visualDepthIndex: 0,
+                              commercialPotential: 0,
+                              luxuryRiskIndex: 0,
+                              aestheticShiftIndex: 0,
+                              constructionIntelligence: "CALCULATING...",
+                              visualCalmBalance: 0,
+                              microStructureScore: 0,
+                              designIntentClicks: 0
+                            });
                           };
                           reader.readAsDataURL(file);
                         }
@@ -1115,10 +1431,10 @@ export default function App() {
       </AnimatePresence>
 
       <footer className="py-20 text-center border-t border-luxury-border">
-        <p className="text-[10px] uppercase tracking-[1em] text-luxury-black/20">White Cosmos — Singularity SS30</p>
+        <p className="text-[10px] uppercase tracking-[1em] text-luxury-black opacity-60">MODAUI — Global Luxury Intelligence</p>
       </footer>
 
-      {/* WHITE COSMOS CORE AI — LIVING BRAIN ENTRY */}
+      {/* ModaUi CORE AI — LIVING BRAIN ENTRY */}
       <div className="fixed bottom-8 right-8 md:bottom-12 md:right-12 z-[80]">
         <button onClick={() => setIsAICoreOpen(true)} className="transition-transform hover:scale-110 active:scale-95 focus:outline-none">
            <AICoreIndicator status={aiCoreStatus} />
@@ -1132,6 +1448,12 @@ export default function App() {
         report={intelligenceReport}
         isAnalyzing={isAnalyzingFile}
         onClearReport={() => setIntelligenceReport(null)}
+      />
+
+      <FutureDesignPortal 
+        isOpen={isDesignModeOpen} 
+        onClose={() => setIsDesignModeOpen(false)} 
+        signal={designFocusSignal} 
       />
     </div>
   );
@@ -1150,96 +1472,217 @@ const NavItem: React.FC<{ icon: any, label: string, active: boolean, onClick: ()
   </button>
 );
 
-const EditorialPiece: React.FC<{ signal: IntelligenceSignal, index: number, onClick: () => void }> = ({ signal, index, onClick }) => {
-  const isLarge = index % 5 === 0;
-  const colSpan = isLarge ? "md:col-span-8" : "md:col-span-4";
-  const aspectClass = isLarge ? "aspect-[16/9]" : "aspect-[3/4]";
+const EditorialPauseZone: React.FC = () => (
+  <motion.div 
+    initial={{ opacity: 0 }}
+    whileInView={{ opacity: 1 }}
+    viewport={{ once: true }}
+    className="col-span-full py-40 flex flex-col items-center justify-center space-y-8 select-none pointer-events-none"
+  >
+    <div className="h-px w-32 bg-luxury-black/10" />
+    <span className="text-[9px] uppercase tracking-[1em] text-luxury-black/20 font-medium">Visual Silence // Intelligence Dilation</span>
+    <div className="h-px w-32 bg-luxury-black/10" />
+  </motion.div>
+);
+
+const EditorialPiece: React.FC<{ signal: IntelligenceSignal, index: number, onClick: () => void, onDesignClick: (e: React.MouseEvent) => void }> = ({ signal, index, onClick, onDesignClick }) => {
+  const isHero = signal.isHero;
+  
+  // Dynamic Editorial Grid Spanning
+  const colSpan = isHero ? "md:col-span-12" : 
+                  index % 7 === 0 ? "md:col-span-8" :
+                  index % 5 === 0 ? "md:col-span-7" : 
+                  index % 3 === 0 ? "md:col-span-5" : 
+                  "md:col-span-4";
+  
+  const aspectClass = isHero ? "aspect-[21/9]" : 
+                      index % 7 === 0 ? "aspect-[16/9]" : 
+                      index % 3 === 0 ? "aspect-[1/1]" : 
+                      "aspect-[3/4]";
+  const paddingClass = isHero ? "py-32" : "py-0";
+
+  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
+
+  const handleMouseMove = (e: React.MouseEvent) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    setMousePos({ x, y });
+  };
+
+  const handleMouseLeave = () => {
+    setMousePos({ x: 0, y: 0 });
+  };
 
   return (
     <motion.div 
-      initial={{ opacity: 0, y: 100 }}
+      initial={{ opacity: 0, y: 150 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-100px" }}
-      transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1] }}
-      className={`editorial-card group cursor-pointer ${colSpan} flex flex-col gap-10`}
+      transition={{ 
+        duration: 2.8, 
+        delay: (index % 4) * 0.15, 
+        ease: [0.16, 1, 0.3, 1] 
+      }}
+      className={`editorial-card group cursor-pointer ${colSpan} ${paddingClass} flex flex-col gap-10 relative`}
       onClick={onClick}
     >
-      <motion.div 
-        whileHover={{ scale: 1.02 }}
-        transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-        className={`editorial-image-wrapper ${aspectClass} overflow-hidden`}
-      >
-        <img src={signal.imageUrl} alt={signal.title} className="editorial-image w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-luxury-black/5 opacity-0 group-hover:opacity-100 transition-opacity duration-1000" />
-      </motion.div>
-      <div className="space-y-6 max-w-xl">
-        <div className="flex items-center gap-4 mb-2">
-          <span className="text-[7px] uppercase tracking-[0.4em] opacity-40 font-mono">SIGNAL VECTOR // {index+1}</span>
-          <div className="h-px w-8 bg-luxury-black/10" />
-          <span className="text-[7px] uppercase tracking-[0.4em] opacity-30 italic">{signal.sentiment}</span>
+      <div className={`editorial-image-wrapper ${aspectClass} overflow-hidden bg-[#F6F6F6] relative group/img`}>
+        <motion.img 
+          src={signal.imageUrl} 
+          alt={signal.title} 
+          loading="lazy"
+          onMouseMove={handleMouseMove}
+          onMouseLeave={handleMouseLeave}
+          animate={{
+            x: mousePos.x * 25,
+            y: mousePos.y * 25,
+            scale: 1.05
+          }}
+          transition={{ type: "spring", damping: 35, stiffness: 80 }}
+          className="editorial-image w-full h-full object-cover grayscale brightness-95 group-hover:grayscale-0 group-hover:brightness-105 transition-all duration-[2.5s] ease-[cubic-bezier(0.16,1,0.3,1)]" 
+        />
+        
+        {/* MODAUI Intelligence Layer (Surpassing Chanel) */}
+        <div className="absolute inset-0 bg-black/10 opacity-0 group-hover:opacity-100 transition-opacity duration-1000" />
+        
+        {/* Bottom Overlay Info */}
+        <div className="absolute bottom-10 left-10 right-10 opacity-0 group-hover:opacity-100 transition-all duration-1000 translate-y-6 group-hover:translate-y-0 z-20 flex justify-between items-end">
+           <div className="flex flex-col gap-3">
+              <div className="flex flex-col">
+                 <span className="text-[8px] uppercase tracking-[0.6em] text-white/50 mb-1">Intelligence Signal</span>
+                 <span className="text-[14px] uppercase tracking-[0.5em] font-serif italic text-white leading-none">{signal.title}</span>
+              </div>
+              <div className="flex items-center gap-4">
+                 <span className="text-[8px] text-white/70 uppercase tracking-[0.4em]">{signal.garmentCategory}</span>
+                 <div className="h-[1px] w-8 bg-white/20" />
+                 <span className="text-[8px] text-white/60 uppercase tracking-[0.4em] font-mono">STATUS:{signal.marketSignal}</span>
+              </div>
+           </div>
+           <div className="flex flex-col items-end gap-2">
+              <div className="text-right">
+                 <span className="text-[7px] text-white/40 uppercase tracking-[0.4em] block mb-1">Stability index</span>
+                 <span className="text-[12px] text-white font-mono">{signal.luxuryStabilityScore || 95}%</span>
+              </div>
+              <div className="w-24 h-[2px] bg-white/10 overflow-hidden mt-1">
+                 <motion.div 
+                   initial={{ width: 0 }}
+                   whileInView={{ width: `${signal.trendEnergy}%` }}
+                   className="h-full bg-white/70"
+                 />
+              </div>
+           </div>
         </div>
-        <h3 className="text-3xl font-serif italic text-luxury-black group-hover:text-luxury-black/70 transition-colors leading-[1.1]">{signal.title}</h3>
-        <p className="text-[9px] uppercase tracking-[0.3em] font-medium opacity-0 group-hover:opacity-60 transition-all duration-1000 translate-y-2 group-hover:translate-y-0 italic">
-          Analyzed Intelligence
-        </p>
+        
+        {/* Top Indicators */}
+        <div className="absolute top-10 left-10 right-10 opacity-0 group-hover:opacity-100 transition-all duration-1000 -translate-y-6 group-hover:translate-y-0 z-20 flex justify-between items-start">
+           <div className="flex items-center gap-4 border border-white/20 px-4 py-2 backdrop-blur-md">
+              <div className="w-1.5 h-1.5 bg-white rounded-full animate-pulse" />
+              <span className="text-[8px] uppercase tracking-[0.6em] text-white/90">Authority Sync SS27</span>
+           </div>
+           <div className="text-right">
+              <span className="text-[10px] text-white font-serif italic opacity-80 uppercase tracking-widest">{signal.sentiment || 'NEUTRAL'} Flow</span>
+           </div>
+        </div>
+
+        {/* Cinematic Under-Line Progress */}
+        <div className="absolute bottom-0 left-0 h-[4px] w-full bg-black/5 overflow-hidden z-20">
+           <motion.div 
+             initial={{ scaleX: 0 }}
+             whileInView={{ scaleX: 1 }}
+             viewport={{ once: true }}
+             transition={{ duration: 3.5, ease: [0.16, 1, 0.3, 1] }}
+             className="h-full w-full flex"
+           >
+              <div className="absolute inset-0 bg-white/40 origin-left" style={{ transform: `scaleX(${signal.luxuryDensity || 0.9})` }} />
+           </motion.div>
+        </div>
+      </div>
+
+      {/* Grid Content Information (Persistent) */}
+      <div className={`space-y-6 px-4 max-w-2xl`}>
+         <div className="flex justify-between items-end border-b border-black/5 pb-8">
+            <div className="space-y-4">
+               <span className="text-[8px] uppercase tracking-[0.8em] opacity-30 font-mono italic">Market Intelligence Stream // {String(index+1).padStart(2, '0')}</span>
+               <h3 className={`${isHero ? 'text-8xl' : 'text-4xl'} font-serif italic text-black leading-[0.95] tracking-tight group-hover:text-black/60 transition-all duration-1000 uppercase`}>
+                  {signal.title}
+               </h3>
+            </div>
+            <div className="flex flex-col items-end gap-2 pb-1">
+               <span className="text-[9px] font-mono opacity-10 group-hover:opacity-40 transition-opacity uppercase tracking-widest">Signal_Strength_{signal.luxuryDensity?.toFixed(2)}</span>
+            </div>
+         </div>
+         <div className="flex gap-16 items-start">
+            <p className="text-[10px] uppercase tracking-[0.5em] font-light opacity-50 italic leading-relaxed flex-1">
+               {signal.shortDescription || signal.insight || "Evolutionary architecture detected in high-frequency luxury segments."}
+            </p>
+            <div className="flex flex-col items-end gap-3 opacity-0 group-hover:opacity-100 transition-all duration-1000 translate-x-4 group-hover:translate-y-0">
+               <div className="flex items-center gap-3">
+                  <span className="text-[10px] font-medium tracking-[0.2em]">{signal.commercialScore || 88}%</span>
+                  <div className="w-1.5 h-1.5 rounded-full bg-black/80" />
+               </div>
+               <span className="text-[7px] uppercase tracking-[0.4em] opacity-40">Tactical Momentum</span>
+            </div>
+         </div>
       </div>
     </motion.div>
   );
 };
 
-// --- Intelligence Logic Components ---
-
 const AICoreIndicator: React.FC<{ status: string }> = ({ status }) => {
   return (
-    <div className="relative w-20 h-20 group">
-      {/* Neural Pulse Layer */}
+    <div className="relative w-24 h-24 group">
+      {/* Living Neural Pulse (Task AC-001) */}
       <motion.div 
         animate={{ 
-          scale: [1, 1.2, 1],
-          opacity: [0.1, 0.4, 0.1]
+          scale: [1, 1.4, 1],
+          opacity: [0.05, 0.3, 0.05]
         }}
-        transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute inset-0 bg-luxury-black/5 rounded-full blur-xl"
+        transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+        className="absolute inset-0 bg-black/5 rounded-full blur-2xl"
       />
       
-      {/* Living Core */}
       <motion.div 
         animate={{ 
-          scale: [1, 1.05, 1],
-          rotate: [0, 5, -5, 0]
+          scale: [1, 1.08, 1],
         }}
-        transition={{ duration: 6, repeat: Infinity }}
+        transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
         className="absolute inset-0 flex items-center justify-center p-4"
       >
-        <div className="relative w-full h-full bg-white rounded-full shadow-[inset_0_2px_10px_rgba(0,0,0,0.05)] border border-luxury-black/10 flex items-center justify-center">
-          <Brain className="w-6 h-6 text-luxury-black opacity-60" />
+        <div className="relative w-full h-full bg-white rounded-full shadow-[inset_0_2px_15px_rgba(0,0,0,0.05)] border border-black/10 flex items-center justify-center overflow-hidden">
+          {/* Internal Neurostream flicker (Task AC-001) */}
+          <motion.div 
+             animate={{ 
+               opacity: [0.1, 0.4, 0.1],
+               rotate: [0, 360]
+             }}
+             transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
+             className="absolute inset-0 bg-gradient-to-tr from-black/5 via-transparent to-black/10"
+          />
           
-          {/* Status Indicators */}
-          <div className="absolute top-1 right-1 flex space-x-1">
-             <motion.div 
-                animate={{ opacity: [0.2, 1, 0.2] }}
-                transition={{ duration: 2, repeat: Infinity }}
-                className={`w-1 h-1 rounded-full ${status === "IDLE" ? "bg-luxury-black/30" : "bg-green-600"}`}
-             />
-             <motion.div 
-                animate={{ opacity: [0.2, 1, 0.2] }}
-                transition={{ duration: 1.5, repeat: Infinity, delay: 0.5 }}
-                className="w-1 h-1 rounded-full bg-luxury-black/30"
-             />
+          <Brain className="w-7 h-7 text-black opacity-90 relative z-10" />
+          
+          {/* Signal Pulse Density (Task CORE-003) */}
+          <div className="absolute inset-0 p-1">
+             <div className="w-full h-full rounded-full border border-luxury-black/[0.03]" />
           </div>
 
-          {/* Neural Lines (Mocked via Ring) */}
-          <motion.div 
-             animate={{ rotate: 360 }}
-             transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-             className="absolute inset-0 border border-t-luxury-black/20 border-r-transparent border-b-transparent border-l-transparent rounded-full"
-          />
+          <div className="absolute top-2 right-2 flex space-x-1.5 z-20">
+             <motion.div 
+                animate={{ 
+                  opacity: [0.3, 1, 0.3],
+                  scale: [1, 1.2, 1]
+                }}
+                transition={{ duration: 2, repeat: Infinity }}
+                className={`w-1.5 h-1.5 rounded-full ${status === "IDLE" ? "bg-luxury-black/20" : "bg-luxury-black"}`}
+             />
+          </div>
         </div>
       </motion.div>
 
-      {/* Hover Status Text */}
-      <div className="absolute -top-12 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap bg-luxury-black text-white text-[8px] tracking-[0.4em] uppercase px-8 py-2 pointer-events-none">
-        {status.replace("_", " ")}
+      {/* Analyst Core Status Layer */}
+      <div className="absolute -top-16 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-all duration-700 whitespace-nowrap bg-luxury-black text-white text-[8px] tracking-[0.5em] uppercase px-10 py-3 pointer-events-none backdrop-blur-xl border border-white/10">
+        <span className="font-bold">Intelligence Core //</span> {status.replace("_", " ")}
       </div>
     </div>
   );
@@ -1277,7 +1720,7 @@ const AICorePanel: React.FC<{
             <div className="p-8 border-b border-luxury-black/5 flex justify-between items-center bg-white/40">
                <div className="flex items-center gap-4">
                   <div className="w-2 h-2 bg-luxury-black rounded-full animate-pulse" />
-                  <h6 className="text-[10px] font-bold tracking-[0.6em] uppercase whitespace-nowrap">WHITE COSMOS CORE AI</h6>
+                  <h6 className="text-[10px] font-bold tracking-[0.6em] uppercase whitespace-nowrap text-luxury-black">MODAUI CORE AI</h6>
                </div>
                <button onClick={onClose} className="p-2 hover:bg-luxury-black/5 rounded-full transition-colors">
                   <X size={16} className="opacity-40" />
@@ -1306,6 +1749,17 @@ const AICorePanel: React.FC<{
                           <Zap size={20} className="opacity-20" />
                           <h6 className="text-[9px] font-bold tracking-widest uppercase">Strategic Alpha</h6>
                           <p className="text-[10px] italic opacity-60 leading-relaxed">Identification of next-gen market vectors.</p>
+                       </div>
+                    </div>
+
+                    <div className="p-8 bg-luxury-black text-white space-y-4">
+                       <h6 className="text-[8px] uppercase tracking-[0.5em] font-bold opacity-40">Global Cultural Pulse</h6>
+                       <div className="space-y-2">
+                          <p className="text-xl font-serif italic text-white/90">"Emotional Minimalism Expanding"</p>
+                          <div className="flex justify-between items-center text-[7px] uppercase tracking-widest opacity-40 font-mono">
+                             <span>Social Tension: HIGH</span>
+                             <span>Luxury Resilience: 94%</span>
+                          </div>
                        </div>
                     </div>
 
@@ -1430,6 +1884,118 @@ const PerceptionPanel: React.FC<{ data: { dna: AnalysisResult, physics: PhysicsR
     transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1] }}
     className="space-y-32"
   >
+    {/* Elite Fashion Executive Summary (Task AI-01 / Task GT-003) */}
+    <div className="bg-luxury-black text-white p-20 space-y-24 border-l-8 border-luxury-black/30 shadow-[0_50px_100px_rgba(0,0,0,0.2)]">
+       <header className="flex justify-between items-center border-b border-white/10 pb-8">
+          <div className="space-y-1">
+             <h6 className="text-[10px] font-bold tracking-[0.8em] uppercase italic">Strategic Executive Summary</h6>
+             <p className="text-[7px] uppercase tracking-[0.4em] opacity-40 font-mono">LVMH/Kering Internal Intelligence Standard // {signal.trendLifecycle}</p>
+          </div>
+          <div className="text-right">
+             <span className="text-[9px] font-bold italic border border-white/20 px-3 py-1">LUXURY STABILITY: {signal.luxuryStability}%</span>
+          </div>
+       </header>
+
+       <div className="space-y-16">
+          <div className="space-y-6">
+             <div className="flex items-center gap-6">
+                <span className="text-[8px] font-bold tracking-[0.4em] opacity-40 whitespace-nowrap uppercase">Layer 01 // Shifts</span>
+                <div className="h-px w-full bg-white/10" />
+             </div>
+             <p className="text-2xl font-serif italic text-white/90">"{signal.shapeLanguage} structures migrating toward softened authority."</p>
+          </div>
+
+          <div className="space-y-6 text-white/60">
+             <div className="flex items-center gap-6">
+                <span className="text-[8px] font-bold tracking-[0.4em] opacity-40 whitespace-nowrap uppercase">Layer 02 // Analytics</span>
+                <div className="h-px w-full bg-white/10" />
+             </div>
+             <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div className="space-y-1">
+                   <span className="text-[7px] uppercase tracking-widest opacity-40">Contrast Score</span>
+                   <p className="text-lg font-serif">{signal.contrastScore}%</p>
+                </div>
+                <div className="space-y-1">
+                   <span className="text-[7px] uppercase tracking-widest opacity-40">Luxury Density</span>
+                   <p className="text-lg font-serif">{(signal.luxuryDensity * 100).toFixed(1)}%</p>
+                </div>
+                <div className="space-y-1">
+                   <span className="text-[7px] uppercase tracking-widest opacity-40">Silhouette Heat</span>
+                   <p className="text-lg font-serif">{signal.silhouetteHeat}%</p>
+                </div>
+                <div className="space-y-1">
+                   <span className="text-[7px] uppercase tracking-widest opacity-40">Visual Gravity</span>
+                   <p className="text-lg font-serif">{(signal.visualGravity * 10).toFixed(1)}</p>
+                </div>
+             </div>
+          </div>
+
+          <div className="space-y-6">
+             <div className="flex items-center gap-6">
+                <span className="text-[8px] font-bold tracking-[0.4em] opacity-40 whitespace-nowrap uppercase">Layer 03 // Commercial</span>
+                <div className="h-px w-full bg-white/10" />
+             </div>
+             <div className="grid grid-cols-2 gap-12">
+                <div className="space-y-2">
+                   <span className="text-[8px] uppercase tracking-widest opacity-30 italic">Retail Momentum</span>
+                   <p className="text-lg font-serif italic text-white/80">{signal.retailMomentum}</p>
+                </div>
+                <div className="space-y-2 text-right">
+                   <span className="text-[8px] uppercase tracking-widest opacity-30 italic">Saturation Risk</span>
+                   <p className="text-lg font-serif italic text-white/80">{signal.saturationRisk}%</p>
+                </div>
+             </div>
+          </div>
+          <div className="space-y-6">
+             <div className="flex items-center gap-6">
+                <span className="text-[8px] font-bold tracking-[0.4em] opacity-40 whitespace-nowrap uppercase">Layer 04 // Aesthetic Shift</span>
+                <div className="h-px w-full bg-white/10" />
+             </div>
+             <div className="flex justify-between items-end">
+                <p className="text-xl font-serif italic text-white/80">Migration Index: {signal.aestheticShiftIndex}%</p>
+                <div className="text-right">
+                   <p className="text-[7px] uppercase tracking-widest opacity-40 mb-1">Visual Balance</p>
+                   <p className="text-sm font-bold">{(signal.visualCalmBalance * 10).toFixed(1)} / 10</p>
+                </div>
+             </div>
+          </div>
+       </div>
+    </div>
+
+    {/* Detail Zoom Intelligence (Task DZ-001 / Task DZ-003 / Task SA-102) */}
+    <div className="relative p-16 border border-luxury-black/10 bg-luxury-black/[0.02] overflow-hidden group/zoom">
+       <div className="flex justify-between items-center mb-8">
+          <div className="space-y-1">
+             <h6 className="text-[9px] font-bold tracking-[0.8em] uppercase opacity-40">Luxury Detail Layer</h6>
+             <p className="text-[7px] uppercase tracking-widest opacity-30 font-mono italic">Structure: {signal.constructionIntelligence}</p>
+          </div>
+          <div className="flex items-center gap-3">
+             <div className="w-1.5 h-1.5 bg-luxury-black rounded-full animate-pulse" />
+             <span className="text-[7px] font-mono tracking-widest opacity-40 uppercase">HD Precision Scan // {signal.microStructureScore}%</span>
+          </div>
+       </div>
+       <div className="aspect-[16/6] bg-luxury-black/5 flex items-center justify-center relative overflow-hidden">
+          <img src={signal.imageUrl} className="w-full h-full object-cover grayscale opacity-20" />
+          <motion.div 
+            animate={{ 
+              x: [-40, 40, -40],
+              y: [-20, 20, -20]
+            }}
+            transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
+            className="absolute inset-0 flex items-center justify-center pointer-events-none"
+          >
+             <div className="w-32 h-32 border-2 border-luxury-black/40 relative shadow-[0_0_20px_rgba(0,0,0,0.1)]">
+                <div className="absolute -top-4 -left-4 text-[6px] font-mono opacity-40">ZOOM_DETECTOR_A1</div>
+                <div className="absolute inset-0 bg-white/40" />
+             </div>
+          </motion.div>
+          <div className="absolute bottom-4 left-4 z-10 space-y-2">
+             <p className="text-[10px] uppercase tracking-widest font-bold">Focus: Structural Finishes</p>
+             <p className="text-[7px] uppercase tracking-widest opacity-50 italic">Ultra-Low Contrast Layering Detected</p>
+          </div>
+       </div>
+    </div>
+
     {data.bestseller && (
        <div className="relative overflow-hidden bg-luxury-black/5 p-16 space-y-12 backdrop-blur-3xl border border-luxury-black/10">
           <motion.div 
@@ -1439,26 +2005,58 @@ const PerceptionPanel: React.FC<{ data: { dna: AnalysisResult, physics: PhysicsR
             className="absolute top-0 bottom-0 w-1/2 bg-gradient-to-r from-transparent via-white/40 to-transparent skew-x-12 pointer-events-none"
           />
           <div className="flex justify-between items-end relative z-10">
-             <div className="space-y-2">
-                <h6 className="text-[9px] font-bold tracking-[0.8em] uppercase opacity-40">AI-01: Bestseller Prediction</h6>
-                <p className="text-4xl font-serif italic text-luxury-black/90">{data.bestseller.verdict}</p>
+             <div className="space-y-4">
+                <h6 className="text-[9px] font-bold tracking-[0.8em] uppercase opacity-40">AI-01: Global Intelligence Unit</h6>
+                <div className="space-y-2">
+                   <p className="text-4xl font-serif italic text-luxury-black/90 uppercase tracking-tighter leading-none">{data.bestseller.verdict}</p>
+                   <p className="text-[8px] uppercase tracking-[0.4em] opacity-30 italic font-mono">Market Potential Optimization Active</p>
+                </div>
              </div>
              <div className="text-right">
-                <span className="text-5xl font-serif text-luxury-black">{data.bestseller.predictionScore}%</span>
-                <p className="text-[8px] uppercase tracking-widest opacity-40 mt-1">Market Confidence</p>
+                <span className="text-6xl font-serif text-luxury-black leading-none">{data.bestseller.predictionScore}<span className="text-[14px] opacity-20 ml-1">%</span></span>
+                <p className="text-[8px] uppercase tracking-widest opacity-40 mt-2 font-bold">Buyer Confidence Score</p>
              </div>
           </div>
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-8 pt-8 border-t border-luxury-black/10">
+          
+          {/* Collection Coherence Analysis (Task CA-001) */}
+          <div className="pt-8 border-t border-luxury-black/10 grid grid-cols-1 md:grid-cols-2 gap-12">
+             <div className="space-y-4">
+                <h6 className="text-[8px] uppercase tracking-[0.4em] font-bold opacity-30">Collection Coherence</h6>
+                <div className="flex items-center gap-6">
+                   <div className="flex-1 h-0.5 bg-luxury-black/10 relative">
+                      <motion.div 
+                         initial={{ width: 0 }}
+                         animate={{ width: '92%' }}
+                         transition={{ duration: 2 }}
+                         className="absolute inset-y-0 left-0 bg-luxury-black"
+                      />
+                   </div>
+                   <span className="text-[10px] font-mono font-bold tracking-widest">92.4%</span>
+                </div>
+             </div>
+             <div className="space-y-4">
+                <h6 className="text-[8px] uppercase tracking-[0.4em] font-bold opacity-30">Aesthetic Stability Index</h6>
+                <div className="flex items-center gap-6">
+                   <div className="flex-1 h-0.5 bg-luxury-black/10 relative">
+                      <motion.div 
+                         initial={{ width: 0 }}
+                         animate={{ width: '88%' }}
+                         transition={{ duration: 2, delay: 0.5 }}
+                         className="absolute inset-y-0 left-0 bg-luxury-black"
+                      />
+                   </div>
+                   <span className="text-[10px] font-mono font-bold tracking-widest">88.1%</span>
+                </div>
+             </div>
+          </div>
+
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-8 pt-4">
              {data.bestseller.keyDrivers.map((driver, i) => (
-                <div key={i} className="flex flex-col gap-1">
-                   <div className="w-1 h-1 bg-luxury-black/40 rounded-full" />
-                   <span className="text-[10px] uppercase tracking-widest opacity-60 font-medium">{driver}</span>
+                <div key={i} className="flex flex-col gap-2 p-4 border border-luxury-black/5 bg-luxury-black/5">
+                   <span className="text-[7px] uppercase tracking-widest opacity-30 font-bold italic">Driver_0{i+1}</span>
+                   <span className="text-[9px] uppercase tracking-widest opacity-80 font-bold whitespace-nowrap">{driver}</span>
                 </div>
              ))}
-          </div>
-          <div className="pt-4">
-             <span className="text-[8px] uppercase tracking-widest opacity-40">Strategic Market Window</span>
-             <p className="text-xs font-mono opacity-80 mt-1">{data.bestseller.marketWindow}</p>
           </div>
        </div>
     )}
@@ -1481,6 +2079,36 @@ const PerceptionPanel: React.FC<{ data: { dna: AnalysisResult, physics: PhysicsR
           </div>
        </div>
     )}
+
+    {/* Luxury Consistence Engine (Task AI-070 / Task AI-071) */}
+    <div className="p-16 bg-white border-2 border-luxury-black space-y-12">
+       <div className="flex justify-between items-center">
+          <h6 className="text-[10px] font-bold tracking-[0.6em] uppercase">Global Luxury Evaluation Model</h6>
+          <div className="flex items-center gap-2">
+             <div className="w-1.5 h-1.5 bg-luxury-black rounded-full" />
+             <span className="text-[8px] font-mono opacity-40 uppercase">AESTHETIC_SYNC_ACTIVE</span>
+          </div>
+       </div>
+       <div className="grid grid-cols-3 gap-8">
+          <div className="space-y-2">
+             <span className="text-[7px] uppercase tracking-widest opacity-40">Aura Stability</span>
+             <p className="text-xl font-serif">{signal.luxuryStability}%</p>
+          </div>
+          <div className="space-y-2">
+             <span className="text-[7px] uppercase tracking-widest opacity-40">Visual Pureness</span>
+             <p className="text-xl font-serif">{(signal.luxuryDensity * 100).toFixed(0)}%</p>
+          </div>
+          <div className="space-y-2">
+             <span className="text-[7px] uppercase tracking-widest opacity-40">Luxury Rarity</span>
+             <p className="text-xl font-serif">{signal.rarityScore}%</p>
+          </div>
+       </div>
+       <div className="pt-6 border-t border-luxury-black/5">
+          <p className="text-[9px] uppercase tracking-[0.4em] opacity-30 italic leading-relaxed text-center">
+             Maintaining ModaUi Aesthetic Authority Integrity
+          </p>
+       </div>
+    </div>
 
     {data.atelier && (
        <div className="space-y-16 py-16 border-y border-luxury-black/10">
@@ -1717,7 +2345,13 @@ const PerceptionPanel: React.FC<{ data: { dna: AnalysisResult, physics: PhysicsR
 
     {vault && (
       <div className="space-y-16 border-y border-luxury-black/5 py-16">
-        <h6 className="text-[9px] font-bold tracking-[0.8em] uppercase opacity-40">Fashion DNA Architecture</h6>
+        <div className="flex justify-between items-center mb-4">
+           <h6 className="text-[9px] font-bold tracking-[0.8em] uppercase opacity-40">Fashion DNA Architecture</h6>
+           <div className="flex items-center gap-4">
+              <span className="text-[7px] uppercase tracking-widest opacity-40 italic">Cross-Brand Connection</span>
+              <span className="text-[9px] font-bold border border-luxury-black/10 px-3 py-1 italic bg-luxury-black text-white">{signal.crossBrandVector}</span>
+           </div>
+        </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-16">
           <DNAMetric label="Style DNA" value={vault.style} />
           <DNAMetric label="Color DNA" value={vault.color} />
@@ -1815,7 +2449,76 @@ const Stat: React.FC<{ label: string, value: number }> = ({ label, value }) => (
 
 const ProfessionalIntelligencePanel: React.FC<{ data: ProfessionalInsightResult }> = ({ data }) => {
   return (
-    <div className="space-y-48 border-t border-luxury-black/10 pt-32 mb-32">
+    <div className="space-y-48 border-t border-black/10 pt-40 mb-40">
+       {/* Global Style Emotion Timeline (Clinical Vector) */}
+       <div className="bg-white p-24 space-y-12 border border-black/10">
+          <header className="flex justify-between items-center pb-8 border-b border-black/5">
+             <h6 className="text-[10px] font-bold tracking-[1em] uppercase text-black/50">AUTHORITY EMOTION TIMELINE // SIG_CHANNEL_48</h6>
+             <div className="flex items-center gap-6">
+                <span className="text-[9px] uppercase tracking-[0.5em] font-mono text-black/40">SYSTEM_SYNC: ACTIVE</span>
+                <div className="w-1.5 h-1.5 bg-black rounded-full animate-pulse" />
+             </div>
+          </header>
+          <div className="h-32 w-full flex items-end gap-1 px-4">
+             {Array.from({ length: 64 }).map((_, i) => (
+                <motion.div 
+                   key={i}
+                   initial={{ height: 0 }}
+                   animate={{ height: `${15 + Math.random() * 85}%` }}
+                   transition={{ duration: 3, delay: i * 0.015, repeat: Infinity, repeatType: "reverse" }}
+                   className="flex-1 bg-black/10 hover:bg-black/40 transition-colors"
+                />
+             ))}
+          </div>
+          <div className="flex justify-between text-[8px] uppercase tracking-[0.8em] font-bold opacity-30 italic px-4">
+             <span>ARCHIVE_CORE</span>
+             <span>INTELLIGENCE_SHIFT</span>
+             <span>FUTURE_STATE</span>
+          </div>
+       </div>
+
+       {/* Aesthetic Shift & Immersion Matrix (Task AS-102 / Task LI-110) */}
+       <div className="grid grid-cols-1 md:grid-cols-2 gap-32 mb-48">
+          <div className="space-y-16">
+             <header className="flex justify-between items-center pb-4 border-b border-luxury-black/10">
+                 <h6 className="text-[11px] font-bold tracking-[0.8em] uppercase text-black/60">AESTHETIC SHIFT_IDX</h6>
+                <div className="flex items-center gap-2">
+                   <span className="text-[8px] font-mono opacity-40 uppercase">Shift Detected</span>
+                </div>
+             </header>
+             <div className="flex items-baseline gap-4">
+                <span className="text-4xl font-serif italic">{data.signal.aestheticShiftIndex}%</span>
+                <span className="text-[8px] uppercase tracking-widest opacity-40 italic">Migration toward silence</span>
+             </div>
+             <div className="h-1.5 w-full bg-luxury-black/5 rounded-full overflow-hidden">
+                <motion.div 
+                   initial={{ width: 0 }}
+                   animate={{ width: `${data.signal.aestheticShiftIndex}%` }}
+                   className="h-full bg-luxury-black"
+                />
+             </div>
+          </div>
+
+          <div className="space-y-16">
+             <header className="flex justify-between items-center pb-4 border-b border-luxury-black/10">
+                <h6 className="text-[10px] font-bold tracking-[0.8em] uppercase opacity-40">Luxury Immersion Matrix</h6>
+                <div className="flex items-center gap-2">
+                   <span className="text-[8px] font-mono opacity-40 uppercase">Continuity: 98%</span>
+                </div>
+             </header>
+             <div className="grid grid-cols-2 gap-4">
+                <div className="p-4 bg-luxury-black/5 space-y-2 border border-luxury-black/5">
+                   <span className="text-[7px] uppercase tracking-widest opacity-40">Visual Calm</span>
+                   <p className="text-sm font-bold">{(data.signal.visualCalmBalance * 10).toFixed(1)}/10</p>
+                </div>
+                <div className="p-4 bg-luxury-black/5 space-y-2 border border-luxury-black/5">
+                   <span className="text-[7px] uppercase tracking-widest opacity-40">Detail Density</span>
+                   <p className="text-sm font-bold">{data.signal.microStructureScore}%</p>
+                </div>
+             </div>
+          </div>
+       </div>
+
        <div className="grid grid-cols-1 md:grid-cols-2 gap-32">
           {/* Commercial Score Section */}
           <div className="space-y-16">

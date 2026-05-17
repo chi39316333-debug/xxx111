@@ -1683,11 +1683,11 @@ app.post("/api/document-intelligence", async (req, res) => {
     if (!content) return res.status(400).json({ error: "Content is required" });
 
     const prompt = `
-      As the WHITE COSMOS CORE AI (Master Fashion Intelligence Specialist), analyze this ${type || 'document'}.
+      As the ModaUi CORE AI (Master Global Fashion Intelligence Authority), analyze this ${type || 'document'}.
       Extract strategic trends, silhouette shifts, color palettes, and market implications.
       
-      Output Tone: Analytical, Precise, Minimalist.
-      Language: Professional Fashion Intelligence.
+      Output Tone: Elite, Strategic, Analytical.
+      Language: Professional Fashion Intelligence (LVMH Grade).
     `;
 
     const response = await generateWithRetry(() => ai.models.generateContent({
@@ -1916,8 +1916,8 @@ app.post("/api/intelligence-feed", async (req, res) => {
     }
 
     const prompt = `
-      Discover and analyze the top 5 global fashion signals currently trending in ${region} related to ${topic}.
-      Focus on "Quiet Luxury", "Avant-Garde silhouettes", and "Sustainable high-fashion".
+      Discover and analyze the top 15 global fashion signals currently trending in ${region} related to ${topic}.
+      Focus on "Quiet Luxury", "Avant-Garde silhouettes", "Sustainable high-fashion", and "Digital Couture".
     `;
 
     const response = await generateWithRetry(() => ai.models.generateContent({
@@ -2116,7 +2116,7 @@ async function startServer() {
   }
 
   app.listen(PORT, "0.0.0.0", () => {
-    console.log(`White Cosmos Intelligence Engine running at http://0.0.0.0:${PORT}`);
+    console.log(`ModaUi Intelligence Engine running at http://0.0.0.0:${PORT}`);
   });
 }
 
