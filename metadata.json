@@ -1,0 +1,10 @@
+{
+  "name": "WHITE COSMOS CORE AI",
+  "description": "Global Fashion Intelligence Network — Phase Signal-X. A living digital brain for real-time fashion signal detection, strategic market pulse analysis, and elite visual deconstruction.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

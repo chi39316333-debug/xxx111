@@ -1,0 +1,73 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@300;400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-display: "Space Grotesk", sans-serif;
+
+  --color-luxury-white: #FBFAF8;
+  --color-luxury-black: #000000;
+  --color-luxury-gray-soft: #EFEFEF;
+  --color-luxury-gray-fog: #D1D1D1;
+  --color-luxury-border: rgba(0, 0, 0, 0.05);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-luxury-white text-luxury-black font-sans antialiased selection:bg-luxury-black selection:text-luxury-white;
+    transition: background-color 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+@layer components {
+  .editorial-container {
+    @apply max-w-[1600px] mx-auto px-6 md:px-12 lg:px-20;
+  }
+
+  .nav-link {
+    @apply text-[10px] uppercase tracking-[0.4em] font-medium text-luxury-black/40 hover:text-luxury-black transition-all duration-500;
+  }
+
+  .luxury-button {
+    @apply border border-luxury-black/10 px-10 py-4 text-[10px] uppercase tracking-[0.4em] font-medium hover:bg-luxury-black hover:text-luxury-white transition-all duration-700 backdrop-blur-sm;
+  }
+
+  .magazine-grid {
+    @apply grid grid-cols-1 md:grid-cols-12 gap-y-24 md:gap-x-12 lg:gap-x-20;
+  }
+
+  .editorial-card {
+    @apply transition-all duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)];
+  }
+
+  .editorial-image-wrapper {
+    @apply overflow-hidden bg-luxury-gray-soft relative aspect-[3/4];
+  }
+
+  .editorial-image {
+    @apply w-full h-full object-cover transition-transform duration-[2s] ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-105 filter grayscale hover:grayscale-0;
+  }
+
+  .minimal-input {
+    @apply bg-transparent border-b border-luxury-black/10 py-6 text-3xl font-serif focus:outline-none focus:border-luxury-black transition-all duration-700 w-full placeholder:text-black/5;
+  }
+
+  .magazine-whitespace {
+    @apply py-32 md:py-48 lg:py-64;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 2px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-luxury-black/10;
+  }
+}
